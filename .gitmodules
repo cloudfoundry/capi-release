@@ -1,6 +1,7 @@
 [submodule "src/cloud_controller_ng"]
 	path = src/cloud_controller_ng
-	url = https://github.com/cloudfoundry/cloud_controller_ng
+	url = https://github.com/rkoster/cloud_controller_ng.git
+	branch = service-accounts-poc
 [submodule "src/code.cloudfoundry.org/tps"]
 	path = src/code.cloudfoundry.org/tps
 	url = https://github.com/cloudfoundry/tps
