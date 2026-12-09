@@ -102,7 +102,7 @@ storage-cli/storage-cli-1.0.14-linux-amd64:
   size: 73500767
   object_id: 90a80475-e26f-44f0-7a9e-3ae4dc4226f7
   sha: sha256:db48becb44ebcedd7c91d1823d3eaf3993f9e3b396a828b801e8997add60611d
-valkey/7.2.16.tar.gz:
-  size: 3511332
-  object_id: e244e4f7-0195-4e69-5a39-6c210d4a1f16
-  sha: sha256:f743b04b0e8e77be09e9dad17ea380605813f2bd0eda39d507e2273cd625e94b
+valkey/7.2.17.tar.gz:
+  size: 3526825
+  object_id: d1246085-1f90-4e20-7180-c2d2726484e2
+  sha: sha256:8de7f2c9879868d0e94040baca731550b7fddf28c05a5ec8ab61c9d078e7f5a8
