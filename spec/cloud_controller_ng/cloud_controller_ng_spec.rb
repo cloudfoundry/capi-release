@@ -79,8 +79,7 @@ module Bosh
                      'rules' => [{ 'destination' => '10.244.0.34', 'protocol' => 'all' }] }],
                 'stacks' =>
                   [{ 'description' => 'Cloud Foundry Linux-based filesystem',
-                     'name' => 'cflinuxfs4' }],
-                'temporary_enable_v2' => false },
+                     'name' => 'cflinuxfs4' }] },
             'ccdb' =>
               { 'databases' => [{ 'name' => 'cloud_controller', 'tag' => 'cc' }],
                 'db_scheme' => 'mysql',
@@ -446,57 +445,6 @@ module Bosh
             end
           end
 
-          context 'when rate limiting for v2 API is enabled' do
-            let(:self_link) do
-              Link.new(name: 'cloud_controller', instances: [LinkInstance.new(address: '0.capi.service.internal')])
-            end
-
-            before do
-              merged_manifest_properties['cc']['rate_limiter_v2_api'] = {
-                'enabled' => true,
-                'general_limit' => 1000,
-                'admin_limit' => 2000
-              }
-            end
-
-            it 'enables v2 API rate limiting' do
-              template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links + [self_link]))
-              expect(template_hash['rate_limiter_v2_api']['enabled']).to be(true)
-            end
-
-            it 'uses the global limits' do
-              template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links + [self_link]))
-              expect(template_hash['rate_limiter_v2_api']['global_general_limit']).to eq(1000)
-              expect(template_hash['rate_limiter_v2_api']['global_admin_limit']).to eq(2000)
-            end
-
-            it 'uses the global limits as per_process limits for single instance of CC' do
-              template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links + [self_link]))
-              expect(template_hash['rate_limiter_v2_api']['per_process_general_limit']).to eq(1000)
-              expect(template_hash['rate_limiter_v2_api']['per_process_admin_limit']).to eq(2000)
-            end
-
-            it 'calculates the per_process limits based on number of instances from self link' do
-              self_link = Link.new(
-                name: 'cloud_controller',
-                instances: (1..4).map { |i| LinkInstance.new(address: "#{i}.capi.service.internal") }
-              )
-              template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links + [self_link]))
-              expect(template_hash['rate_limiter_v2_api']['per_process_general_limit']).to eq(250)
-              expect(template_hash['rate_limiter_v2_api']['per_process_admin_limit']).to eq(500)
-            end
-
-            it 'rounds per_process limits up when calculation results in fractions' do
-              self_link = Link.new(
-                name: 'cloud_controller',
-                instances: (1..3).map { |i| LinkInstance.new(address: "#{i}.capi.service.internal") }
-              )
-              template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links + [self_link]))
-              expect(template_hash['rate_limiter_v2_api']['per_process_general_limit']).to eq(334)
-              expect(template_hash['rate_limiter_v2_api']['per_process_admin_limit']).to eq(667)
-            end
-          end
-
           context 'when concurrency rate limiting is configured' do
             before do
               merged_manifest_properties['cc']['concurrency_rate_limiter'] = {
@@ -522,22 +470,10 @@ module Bosh
             end
           end
 
-          describe 'enable v2 API' do
-            it 'is by default false' do
-              template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links))
-              expect(template_hash['temporary_enable_v2']).to be(false)
-            end
-
-            context 'when explicitly enabled' do
-              before do
-                merged_manifest_properties['cc']['temporary_enable_v2'] = true
-              end
-
-              it 'is true' do
-                template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links))
-                expect(template_hash['temporary_enable_v2']).to be(true)
-              end
-            end
+          it 'does not render v2 API related config' do
+            template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links))
+            expect(template_hash).not_to have_key('temporary_enable_v2')
+            expect(template_hash).not_to have_key('rate_limiter_v2_api')
           end
 
           describe 'enable async recursive delete' do

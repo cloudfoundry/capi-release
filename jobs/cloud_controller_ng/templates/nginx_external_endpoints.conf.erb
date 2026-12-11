@@ -44,37 +44,6 @@ location /v3/ {
   <%= proxy_body -%>
 }
 
-<% if p("cc.temporary_enable_v2") %>
-location = /v2 {
-  <%= proxy_body -%>
-}
-
-location /v2/ {
-  <%= proxy_body -%>
-}
-
-location ~ /v2/apps/[^/]+/bits {
-  if ($arg_application_path) { return 422; }
-
-  include public_upload.conf;
-
-  upload_pass_args on;
-  upload_pass_form_field "^resources$";
-}
-
-location ~ /v2/buildpacks/.*/bits {
-  if ($arg_buildpack_path) { return 422; }
-
-  include public_upload.conf;
-}
-
-location ~ /v2/apps/[^/]+/droplet/upload {
-  if ($arg_droplet_path) { return 422; }
-
-  include public_upload.conf;
-}
-<% end %>
-
 location = /v2/info {
   <%= proxy_body -%>
 }
