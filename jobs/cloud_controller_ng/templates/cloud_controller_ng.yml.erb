@@ -161,6 +161,8 @@ directories:
   tmpdir: <%= p("cc.directories.tmpdir") %>
   diagnostics: <%= p("cc.directories.diagnostics") %>
 
+trusted_client_ip_header: <%= p("cc.trusted_client_ip_header", nil).to_json %>
+
 logging:
   file: /var/vcap/sys/log/cloud_controller_ng/cloud_controller_ng.log
   level: "<%= p("cc.logging_level") %>"
