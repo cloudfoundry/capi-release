@@ -1,0 +1,216 @@
+name: capi
+version: 1.255.0
+commit_hash: 1e9b2661
+uncommitted_changes: false
+jobs:
+- name: bbr-cloudcontrollerdb
+  version: 5b50120465eafdc8092a021c20c2464386dd44a7c48784516da10280cf674860
+  fingerprint: 5b50120465eafdc8092a021c20c2464386dd44a7c48784516da10280cf674860
+  sha1: sha256:9b6d5f5c49cf3142e076ea88c49c9dcb9db468f2ecd7f3ff7553afe0b6f8597a
+  packages: []
+- name: blobstore
+  version: 0af04b0752d6c201560eed2ae925c6455cdd76c9a25535551050a7ea820b4855
+  fingerprint: 0af04b0752d6c201560eed2ae925c6455cdd76c9a25535551050a7ea820b4855
+  sha1: sha256:c9462fa813d90ed9b91c8413c1a43dc6d62c8751e415606d5181865f02ffdeb1
+  packages:
+  - nginx_webdav
+  - capi_utils
+- name: blobstore_benchmark
+  version: 9d5dda707226abde6fbc8dbb882a61573b52743961761faecc74d881a1401f9b
+  fingerprint: 9d5dda707226abde6fbc8dbb882a61573b52743961761faecc74d881a1401f9b
+  sha1: sha256:9d1fc5b78018fcc53f2f9828d5c362593c07556225ad5ad8e520399ae5850c8d
+  packages:
+  - capi_utils
+  - cloud_controller_ng
+  - ruby-4.0
+  - jemalloc
+  - storage-cli
+  - mariadb_connector_c
+- name: cc_deployment_updater
+  version: 88901c50ecc0309cd3c5ea2ed9711ed059d607b3b0b711a9fa0a3bb671f511b5
+  fingerprint: 88901c50ecc0309cd3c5ea2ed9711ed059d607b3b0b711a9fa0a3bb671f511b5
+  sha1: sha256:9bda1fdb486cc0fd4503143f2957df474667d0cbc64c32ddbdc6ff51d994fbf2
+  packages:
+  - capi_utils
+  - cloud_controller_ng
+  - libpq
+  - jemalloc
+  - mariadb_connector_c
+  - ruby-4.0
+- name: cc_uploader
+  version: 7da38867b74382247e8856e7a56da094b266d312c1a7595e05a46b03a4756e5d
+  fingerprint: 7da38867b74382247e8856e7a56da094b266d312c1a7595e05a46b03a4756e5d
+  sha1: sha256:eb74419d807788061eb3a2fd7963b88a8a7474d0761e85406a262d682eeb2f51
+  packages:
+  - capi_utils
+  - cc_uploader
+- name: check_cc_database_key
+  version: 86f02b68c9a4809906dae234979a288a7b39503ec6787de9a2fd5c9e3b0cbd12
+  fingerprint: 86f02b68c9a4809906dae234979a288a7b39503ec6787de9a2fd5c9e3b0cbd12
+  sha1: sha256:4b917c16e4f4d2573d3e110a4f9297765e2554d5c3b8a2e01cac2d7e4317ee06
+  packages:
+  - capi_utils
+  - cloud_controller_ng
+  - libpq
+  - jemalloc
+  - mariadb_connector_c
+  - ruby-4.0
+- name: cloud_controller_clock
+  version: 3443da468036661f9c566fd8f5d7f4ed7543b108565cb130ea8a5f44f7b21032
+  fingerprint: 3443da468036661f9c566fd8f5d7f4ed7543b108565cb130ea8a5f44f7b21032
+  sha1: sha256:a00c1954e1b5ff0a0e1d8b18ddb2171403a0a87869d4b8f5bf49a00aa7039cff
+  packages:
+  - storage-cli
+  - capi_utils
+  - cloud_controller_ng
+  - nginx
+  - nginx_newrelic_plugin
+  - libpq
+  - jemalloc
+  - mariadb_connector_c
+  - ruby-4.0
+- name: cloud_controller_ng
+  version: 6b1b8c39de60b57b312d69ef0070751faa2c32bb57e64c7609cecfb5c5f666b3
+  fingerprint: 6b1b8c39de60b57b312d69ef0070751faa2c32bb57e64c7609cecfb5c5f666b3
+  sha1: sha256:a1e392da7a28628f306de40850978f395c528760af73cf565653abd3890a8239
+  packages:
+  - storage-cli
+  - capi_utils
+  - cloud_controller_ng
+  - nginx
+  - nginx_newrelic_plugin
+  - libpq
+  - jemalloc
+  - mariadb_connector_c
+  - ruby-4.0
+- name: cloud_controller_worker
+  version: a9ba623ccd09c12fdcb40d73b14ab406a3f0abd5d6ad458bf0b617d44c481930
+  fingerprint: a9ba623ccd09c12fdcb40d73b14ab406a3f0abd5d6ad458bf0b617d44c481930
+  sha1: sha256:341313f7538acbe62bb5083687034fa9989c91c3415780b833dddc01d175fa12
+  packages:
+  - storage-cli
+  - capi_utils
+  - cloud_controller_ng
+  - nginx
+  - nginx_newrelic_plugin
+  - libpq
+  - jemalloc
+  - mariadb_connector_c
+  - ruby-4.0
+- name: rotate_cc_database_key
+  version: 7919a09a0a0b84ed2bac3fccd943025d6f19de4eb6cbf688a1f10fcf068f85c7
+  fingerprint: 7919a09a0a0b84ed2bac3fccd943025d6f19de4eb6cbf688a1f10fcf068f85c7
+  sha1: sha256:76134fe5bd3c650ad4338aa7f7d5b7d17dba16069092901392029f3eb2fdc907
+  packages:
+  - capi_utils
+  - cloud_controller_ng
+  - libpq
+  - jemalloc
+  - mariadb_connector_c
+  - ruby-4.0
+- name: tps
+  version: b114d93ceb638fbff082c8bf92ba7a77515365ae76043b81b7f2d83fb3bd353d
+  fingerprint: b114d93ceb638fbff082c8bf92ba7a77515365ae76043b81b7f2d83fb3bd353d
+  sha1: sha256:698a422d699f97da58a5a89e21cdf827a80468239dd19a33cf0b7850edb4af69
+  packages:
+  - capi_utils
+  - tps
+- name: valkey
+  version: 9af659dfb612e49312e4753c4693d2fbb80139544c1ebfcb912e25005c8fbfb4
+  fingerprint: 9af659dfb612e49312e4753c4693d2fbb80139544c1ebfcb912e25005c8fbfb4
+  sha1: sha256:4b9e6400f669c147af940843b3cb98e46838c03949cff4147eb970fe776f9d67
+  packages:
+  - valkey
+packages:
+- name: capi_utils
+  version: ad575c2f767bfd2bf3432fa23b1769b9135b172dd404d63617a8758076894f25
+  fingerprint: ad575c2f767bfd2bf3432fa23b1769b9135b172dd404d63617a8758076894f25
+  sha1: sha256:ff73776aca61e48e31597ca6b6a274af749f58e68ce45ccdcb09f5c4d7723244
+  dependencies: []
+- name: cc_uploader
+  version: 5beb03bab5fce7b62d09fdeac724e9b5643e7b3d5d803da3b30958b179426d68
+  fingerprint: 5beb03bab5fce7b62d09fdeac724e9b5643e7b3d5d803da3b30958b179426d68
+  sha1: sha256:771ae0d63b341dca46b918a5fae4d36995754060cf480855ef51f8fbb4b3105c
+  dependencies:
+  - golang-1-linux
+- name: cloud_controller_ng
+  version: 87870fdff62f002ab42f9bcde9e7cc5edf2ec0680c8714fbc15dea8c0bab22e7
+  fingerprint: 87870fdff62f002ab42f9bcde9e7cc5edf2ec0680c8714fbc15dea8c0bab22e7
+  sha1: sha256:6999e6ce4b2ac0b527a3d23c0c80795c3e510c78a0178dc856e5a47cf1ec0fe9
+  dependencies:
+  - libpq
+  - mariadb_connector_c
+  - ruby-4.0
+- name: golang-1-linux
+  version: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  fingerprint: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  sha1: sha256:ea489c35e1657d92b45f3f2419e192afab05b7ee0fbbef9a02bd569350fa9f82
+  dependencies: []
+- name: jemalloc
+  version: c1140a14059832f954f7e23e52a9761f7ad06d9cd44b1174baba072dbc7dba5f
+  fingerprint: c1140a14059832f954f7e23e52a9761f7ad06d9cd44b1174baba072dbc7dba5f
+  sha1: sha256:5a1a64e542091bce22c624e690f2ec9da30469eb75ab5a97b5e4de78481818e4
+  dependencies: []
+- name: libpq
+  version: cc8d69d7be17c4e08927b0356215bef9ff09b28dd032bcfdb755fc34d426b182
+  fingerprint: cc8d69d7be17c4e08927b0356215bef9ff09b28dd032bcfdb755fc34d426b182
+  sha1: sha256:d36000ecd67391ee9e55219f02bb2380713e0d814886f350b5999991004a6dc9
+  dependencies: []
+- name: mariadb_connector_c
+  version: 681edd8dfc26ebf2ec5046d1f986d86f5549b0ad5e2d8678fc2138c8cbe9bbad
+  fingerprint: 681edd8dfc26ebf2ec5046d1f986d86f5549b0ad5e2d8678fc2138c8cbe9bbad
+  sha1: sha256:6df5db7cd3d1a28a71f4e418c557b5c64ce7a838365f1b5c11a0e6e685f4fe8d
+  dependencies: []
+- name: nfs-debs
+  version: 358e469edd68f283e533264b29c249be62d92d7b2a154d974adb1ec1f650aeb5
+  fingerprint: 358e469edd68f283e533264b29c249be62d92d7b2a154d974adb1ec1f650aeb5
+  sha1: sha256:fdf2f613e07f16285890c4e6744f5193f9f64c650f31ac0a4c8d291d69e67e92
+  dependencies: []
+- name: nginx
+  version: 259659715c9eee0124898494fb951b484a8533b36c4c0bd70880311cb55c5586
+  fingerprint: 259659715c9eee0124898494fb951b484a8533b36c4c0bd70880311cb55c5586
+  sha1: sha256:677bff9f365a1ca8d8f8ecd8b03e756041954d1519c5819d3fb2d1675a082847
+  dependencies: []
+- name: nginx_newrelic_plugin
+  version: 97166eba3403e1c9467fa3024e547f21f036e77efbb1b4bd8e16cff1f12a2ef5
+  fingerprint: 97166eba3403e1c9467fa3024e547f21f036e77efbb1b4bd8e16cff1f12a2ef5
+  sha1: sha256:27dd7b967431fd4972a46643cf8b73b2fda81ba1e233ce78b77bb99c6ec294aa
+  dependencies:
+  - ruby-4.0
+- name: nginx_webdav
+  version: f014a881034a2ac482bae9674506c3318f1445a5c1e6442ee84fb832df7355a5
+  fingerprint: f014a881034a2ac482bae9674506c3318f1445a5c1e6442ee84fb832df7355a5
+  sha1: sha256:95e35668df8f0f0c072dc3194170ed5bcc20ca278bd8b0d4019e58f8831739dc
+  dependencies: []
+- name: ruby-4.0
+  version: a9453926697ebd1aa2b3d3b337c175e513d4914ad63047f536b7ea90abd8eff0
+  fingerprint: a9453926697ebd1aa2b3d3b337c175e513d4914ad63047f536b7ea90abd8eff0
+  sha1: sha256:a100438134532447c0e47990ed552e59e0e9d239c732e63e2b26ae0d6a43362c
+  dependencies:
+  - rust-1-linux
+- name: rust-1-linux
+  version: e1caf0c2f2f9b20bbb15b45a9966e8c4cbee12a2725bfc76fc651e97f2c6b445
+  fingerprint: e1caf0c2f2f9b20bbb15b45a9966e8c4cbee12a2725bfc76fc651e97f2c6b445
+  sha1: sha256:90ae8c7d02c7da71aba7d5a3e68248a2bb74ac7cb4456926482f7e642a052c6f
+  dependencies: []
+- name: storage-cli
+  version: a681ba6ce50fcd5e6e4e25b877ec81cb6fd4d306624ead1585f271fc1774d5f8
+  fingerprint: a681ba6ce50fcd5e6e4e25b877ec81cb6fd4d306624ead1585f271fc1774d5f8
+  sha1: sha256:0106868c9a82c3588441da4a5ff2a394869cce1d59a8c289cf55ff81aaad2621
+  dependencies: []
+- name: tps
+  version: 16a642f4d053da0e4bc37cc2f5be953b559d0e56d768d3bfb4a3762098baa8f5
+  fingerprint: 16a642f4d053da0e4bc37cc2f5be953b559d0e56d768d3bfb4a3762098baa8f5
+  sha1: sha256:27662396bba0c5ef87f9c245ea74a5a2614475cca9f06135a64c0fb2ddd7a85f
+  dependencies:
+  - golang-1-linux
+- name: valkey
+  version: 020735efe94983c2ff8cd48535a02738324962bd1251bdd340c9b7354534d758
+  fingerprint: 020735efe94983c2ff8cd48535a02738324962bd1251bdd340c9b7354534d758
+  sha1: sha256:0fbabf5adb39382ac5a8f77f2c671647c15e5927936bfb7087729821c5737c05
+  dependencies: []
+license:
+  version: 47b97af07f8e50aee188250f38ed8b2fa9a7d4c9a0202982654c45c714550409
+  fingerprint: 47b97af07f8e50aee188250f38ed8b2fa9a7d4c9a0202982654c45c714550409
+  sha1: sha256:980318ef43a8e90c31feb053096e3fb92e7b53f6b45acf438701280b232ff6f6
+no_compression: false
