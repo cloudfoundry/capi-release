@@ -85,7 +85,6 @@ module Bosh
                 'enable_dynamic_job_priorities' => false
               },
               'app_log_revision' => true,
-              'temporary_enable_v2' => false,
               'packages' => {
                 'max_valid_packages_stored' => 5
               },
@@ -298,11 +297,9 @@ module Bosh
           end
         end
 
-        describe 'enable v2 API' do
-          it 'is by default true' do
-            template_hash = YAML.safe_load(template.render(manifest_properties, consumes: links))
-            expect(template_hash['temporary_enable_v2']).to be(false)
-          end
+        it 'does not render temporary_enable_v2' do
+          template_hash = YAML.safe_load(template.render(manifest_properties, consumes: links))
+          expect(template_hash).not_to have_key('temporary_enable_v2')
         end
 
         describe 'max valid packages stored' do
