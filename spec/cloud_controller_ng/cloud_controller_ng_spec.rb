@@ -121,6 +121,19 @@ module Bosh
             end.not_to raise_error
           end
 
+          it 'does not trust a client IP header by default' do
+            config = YAML.safe_load(template.render(merged_manifest_properties, consumes: links))
+
+            expect(config['trusted_client_ip_header']).to be_nil
+          end
+
+          it 'renders the configured trusted client IP header' do
+            merged_manifest_properties['cc']['trusted_client_ip_header'] = 'X-Cf-True-Client-Ip'
+            config = YAML.safe_load(template.render(merged_manifest_properties, consumes: links))
+
+            expect(config['trusted_client_ip_header']).to eq('X-Cf-True-Client-Ip')
+          end
+
           describe 'app_domains' do
             it 'accepts a list of domain hashes and domain strings' do
               template_hash = YAML.safe_load(template.render(merged_manifest_properties, consumes: links))

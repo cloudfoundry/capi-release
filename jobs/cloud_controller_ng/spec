@@ -405,6 +405,10 @@ properties:
   cc.logging_anonymize_ips:
       default: false
       description: "Anonymizes IPs in request logs"
+  cc.trusted_client_ip_header:
+    default: null
+    example: "X-Cf-True-Client-Ip"
+    description: "Literal HTTP header name, not a Rack environment key, carrying one client IP for request logs and unauthenticated limits. Names are case-insensitive and use normalized HTTP keys. Set only when the ingress overwrites all client-supplied occurrences and cannot be bypassed. When unset, absent, or invalid, CC uses Rack request.ip with X-Forwarded-For preferred over Forwarded, or unknown if no valid IP exists. Verify the deployment's trust boundary; uncontrolled proxies can make fallback spoofable."
   cc.logging.format.timestamp:
       default: "rfc3339"
       description: "Timestamp format for logs. Valid values are 'rfc3339' (for human-readable timestamp format) and 'deprecated' (for old timestamp format)"
