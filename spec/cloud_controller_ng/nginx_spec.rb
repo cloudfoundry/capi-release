@@ -167,32 +167,16 @@ module Bosh
           end
 
           describe 'v2 handling' do
-            context 'when temporary_enable_v2 is false (default)' do
-              it 'disables v2 endpoints except /v2/info' do
-                # No /v2 or /v2/ allow block is rendered; those paths hit the catch-all 404.
-                # /v2/info stays allow-listed via its own exact-match block.
-                expect(@rendered_file).not_to match(%r(location = /v2\s*\{))
-                expect(@rendered_file).not_to match(%r(location /v2/\s*\{))
-                expect(@rendered_file).to match(%r(location = /v2/info\s*\{[^}]*proxy_pass\s+http://cloud_controller;))
-              end
-
-              it 'does not render a /v2 allow block' do
-                expect(@rendered_file).not_to match(%r(location = /v2\s*\{[^}]*proxy_pass\s+http://cloud_controller;))
-                expect(@rendered_file).not_to match(%r(location /v2/\s*\{[^}]*proxy_pass\s+http://cloud_controller;))
-              end
+            it 'disables v2 endpoints except /v2/info' do
+              # No /v2 or /v2/ allow block is rendered; those paths hit the catch-all 404.
+              # /v2/info stays allow-listed via its own exact-match block.
+              expect(@rendered_file).not_to match(%r(location = /v2\s*\{))
+              expect(@rendered_file).not_to match(%r(location /v2/\s*\{))
+              expect(@rendered_file).to match(%r(location = /v2/info\s*\{[^}]*proxy_pass\s+http://cloud_controller;))
             end
 
-            context 'when temporary_enable_v2 is true' do
-              let(:manifest_properties) { { 'cc' => { 'temporary_enable_v2' => true } } }
-
-              it 'allows the v2 API through to cloud controller' do
-                expect(@rendered_file).to match(%r(location = /v2\s*\{[^}]*proxy_pass\s+http://cloud_controller;))
-                expect(@rendered_file).to match(%r(location /v2/\s*\{[^}]*proxy_pass\s+http://cloud_controller;))
-              end
-
-              it 'keeps the v2 upload locations' do
-                expect(@rendered_file).to include('location ~ /v2/apps/[^/]+/bits')
-              end
+            it 'does not render v2 upload locations' do
+              expect(@rendered_file).not_to include('location ~ /v2/')
             end
           end
 
