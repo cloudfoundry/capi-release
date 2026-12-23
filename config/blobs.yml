@@ -98,10 +98,10 @@ postgres/postgresql-18.1.tar.gz:
   size: 29294939
   object_id: 808e5f9e-83b4-4b0f-46dc-3ab4d5036365
   sha: sha256:b0f18c2d6973d2aa023cfc77feda787d7bbe9c31a3977d0f04ac29885fb98ec4
-storage-cli/storage-cli-1.0.15-linux-amd64:
-  size: 73709679
-  object_id: a264415a-c8b7-4501-4d57-bc32826a1960
-  sha: sha256:a22e5c502f79d5409cb7ec123aaf7deee6cf8d226caa836b4f3cd9abb457ec3c
+storage-cli/storage-cli-1.0.16-linux-amd64:
+  size: 75131579
+  object_id: 8332096e-1384-4b8c-646f-2f5f35b98870
+  sha: sha256:064332adad2dd3c664acf59a21884c6b3dc58fbfc2f601f69c59f1888e0b3bc5
 valkey/7.2.17.tar.gz:
   size: 3526825
   object_id: d1246085-1f90-4e20-7180-c2d2726484e2
