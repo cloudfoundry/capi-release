@@ -28,6 +28,9 @@ case ${1:-} in
     ;;
 
   *)
+    # Install the vendored bundler before entering BPM: inside BPM the ruby package
+    # is read-only, so "gem install" would fall back to a user install in $HOME.
+    source /var/vcap/jobs/rotate_cc_database_key/bin/ruby_version.sh
     /var/vcap/jobs/bpm/bin/bpm run rotate_cc_database_key -p rotate
   ;;
 
